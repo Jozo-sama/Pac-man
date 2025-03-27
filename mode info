@@ -1,0 +1,18 @@
+dispersion: 7s
+chase: 20s
+dispersion: 7s
+chase: 20s
+dispersion: 5s
+chase: 20s
+dispersion:5s
+chase: infini
+
+------------------Mode effrayé---------------------------------------------
+Niveau          Durée du mode effrayé
+1               6 secondes
+2-4             5 secondes
+5-6             4 secondes
+7-8             3 secondes
+9-10            2 secondes
+11+             1 seconde
+19+             0 seconde

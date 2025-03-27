@@ -7,34 +7,45 @@
 #include <string>
 #include "Pacman.h"
 #include <iostream>
+#include <vector>
+#include <fstream>
+#include "Binky.h"
+#include "Pinky.h"
+#include "Inky.h"
+#include "Clyde.h"
+#define MARGE 64
 
 class Game{
 
     public:
-        void init();
-        void render();
-        void update();
-        void handleEvents();
-        void clean();
+        void init();//methode qui se charge de créer la fenetre, charger les textures et initaliser le jeu
+        void render();//méthode qui s'occupe du rendu de la fenetre
+        void update();//methode de mise à jour du jeu, contient le timer du jeu, et la mise à jour des différents element du jeu
+        void handleEvents();//méthode qui s'occupe de la gestion des clics du joueur
+        void clean();//méthode qui libère les ressources mémoires allouées dynamiquement dans le jeu
+        void stockBestScore();//stocker le meilleur score du joueur dans un fichier
+        int readBestScore();//recupere le meilleur score du joueur du fichier ou il est stocké
     private:
-        SDL_Window *window = nullptr;
-        SDL_Renderer *renderer = nullptr;
-        int WIDTH = 448 , HEIGHT= 512;
-        int  actuelTimer = 0, afterGraphicTimer = 0, fps = 33;
-        bool running = true;
-        SDL_Surface *icon = nullptr;
-        SDL_Event event;
-        TTF_Font *font;
+        SDL_Window *window = nullptr;//pointeur de la fenetre du jeu
+        SDL_Renderer *renderer = nullptr;//pointeur vers le rendu du jeu
+        int WIDTH = 448 , HEIGHT= 600;//largeur et hauteur de la fenetre
+        int  actuelTimer = 0, afterGraphicTimer = 0, fps = 33;//variable qui permette de definir le timer du jeu qui est de 33ms
+        bool running = true;//bool qui maintient l'execution du programme grâce à une boucle
+        SDL_Surface *icon = nullptr;//surface pour stocker l'icone du jeu
+        SDL_Event event;//utilisé pour la gestion des évènements du jeu
 
-        Pacman pacman = Pacman();
+        Pacman pacman = Pacman();//instance de la classe pacman
+        Binky binky = Binky();//instance de la classe binky
+        Pinky pinky = Pinky();//instance de la classe pinky
+        Inky inky = Inky();//instance de la classe inky
+        Clyde clyde = Clyde();//instance de la classe clyde
 
-        //les pacgoms
-
-
-        SDL_Rect destRect = {0, 0, 16, 16};
+        SDL_Rect destRect = {0, 0, 16, 16}; //rect à utiliser lors de l'affichage des images
         SDL_Rect srcRect = {0, 0, 16, 16};
         SDL_Texture *mazeTexture = nullptr;
-        int maze[31][28] = {
+        SDL_Texture *superGumTexture = nullptr;
+        SDL_Texture *simpleGumTexture = nullptr;
+        std::vector <std::vector <int>> maze= {
             {84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111},
             {112,0,0,0,0,0,0,0,0,0,0,0,0,125,126,0,0,0,0,0,0,0,0,0,0,0,0,139},
             {140,0,142,143,144,145,0,147,148,149,150,151,0,153,154,0,156,157,158,159,160,0,162,163,164,165,0,167},
@@ -66,6 +77,19 @@ class Game{
             {868,0,870,871,872,873,874,875,876,877,878,879,0,881,882,0,884,885,886,887,888,889,890,891,892,893,0,895},
             {896,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,923},
             {924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948,949,950,951}};
-        
+        TTF_Font *scoreFont;
+        int score = 0;
+        int bestScore = 0;
+        std::string highScore = "HIGH SCORE";
+        std::string scoreText = "1UP";
+        SDL_Rect scoreRect;
+        SDL_Texture *scoreTexture = nullptr;
+        SDL_Surface *scoreSurface = nullptr;
+        int iW, iH;
+
+        int pacmanLife = 4;
+        SDL_Rect pacmanLifeSourceRect = {40, 0, 20, 20};
+        SDL_Rect pacmanLifeDestinationRect = {0, 570, 20, 20};
+        SDL_Texture *pacmanLifeTexture = nullptr;
 };
 #endif

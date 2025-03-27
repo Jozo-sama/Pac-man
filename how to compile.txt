@@ -1,2 +1,1 @@
-g++ main.cpp Game.cpp -o jeu -I include -L lib -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_mixer  
-g++ main.cpp Game.cpp Pacman.cpp -o jeu -I include -L lib -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_mixer
+g++ main.cpp Game.cpp Pacman.cpp Binky.cpp Pinky.cpp Inky.cpp Clyde.cpp -o jeu -I include -L lib -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_mixer -lSDL2_ttf
